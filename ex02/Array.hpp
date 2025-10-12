@@ -35,6 +35,20 @@ class Array
 				array[i] = other.array[i];
 		};
 
+		T	&operator=(const Array &other)
+		{
+			if (this != other)
+			{
+				delete[] array;
+				length = 0;
+				array = new T[other.size()];
+				length = other.size();
+				for (size_t i = 0; i < other.size(); i++)
+					array[i] = other.array[i];
+			}
+			return (*this);
+		};
+
 		~Array()
 		{
 			delete[] array;
