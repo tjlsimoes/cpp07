@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   iter.hpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tjorge-l < tjorge-l@student.42lisboa.co    +#+  +:+       +#+        */
+/*   By: tjorge-l <tjorge-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 17:56:17 by tjorge-l          #+#    #+#             */
-/*   Updated: 2025/09/08 17:56:18 by tjorge-l         ###   ########.fr       */
+/*   Updated: 2025/10/12 15:39:20 by tjorge-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	print_elem(T x)
 }
 
 template<typename T>
-void	iter(T array[], size_t size, void (*f)(const T))
+void	iter(T array[], const size_t size, void (*f)(const T))
 {
 	for (size_t i = 0; i < size; i++)
 		f(array[i]);
