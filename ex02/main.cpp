@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tjorge-l < tjorge-l@student.42lisboa.co    +#+  +:+       +#+        */
+/*   By: tjorge-l <tjorge-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 16:42:50 by tjorge-l          #+#    #+#             */
-/*   Updated: 2025/09/08 17:55:58 by tjorge-l         ###   ########.fr       */
+/*   Updated: 2025/10/13 09:46:07 by tjorge-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,11 @@ int	main(void)
 	Array<std::string>	*sixth = new Array<std::string>(*fifth);
 	delete fifth;
 	std::cout << (*sixth)[0] << (*sixth)[1] << std::endl;
+	
+	Array<std::string>	*seventh = new Array<std::string>(4);
+	*seventh = *sixth;
 	delete sixth;
-
+	std::cout << (*seventh)[0] << (*seventh)[1] << std::endl;
+	delete seventh;
 	return (0);
 }

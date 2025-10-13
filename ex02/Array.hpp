@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Array.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tjorge-l < tjorge-l@student.42lisboa.co    +#+  +:+       +#+        */
+/*   By: tjorge-l <tjorge-l@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 17:56:00 by tjorge-l          #+#    #+#             */
-/*   Updated: 2025/09/08 17:56:01 by tjorge-l         ###   ########.fr       */
+/*   Updated: 2025/10/13 09:48:07 by tjorge-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,11 +35,12 @@ class Array
 				array[i] = other.array[i];
 		};
 
-		T	&operator=(const Array &other)
+		Array	&operator=(const Array &other)
 		{
-			if (this != other)
+			if (this != &other)
 			{
-				delete[] array;
+				if (array)
+					delete[] array;
 				length = 0;
 				array = new T[other.size()];
 				length = other.size();
@@ -69,9 +70,3 @@ class Array
 
 
 #endif
-
-// If you absolutely need heap memory, you should be using new/delete 
-// -- which will automatically invoke constructors/destructors,
-// start/end object lifetimes, and will throw a std::bad_alloc when
-// out of memory for you. std::malloc will result in undefined behavior
-// for any non-trivial types because it doesn't formally start an object's lifetime.
